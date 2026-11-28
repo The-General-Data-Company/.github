@@ -12,3 +12,21 @@ paths = ['''^freecad/src/Mod/AddonManager/Resources/licenses/spdx\.json$''']
 [[allowlists]]
 description = "vtk.js bundle in the CadQuery documentation"
 paths = ['''^cadquery/doc/_static/vtk\.js$''']
+
+# Measurement evidence of the Revit replica (env-app-revit). Each record names the script that produced it by
+# "scriptKey", the SHA-256 of the script's source text as the fleet gateway computes it. It is a checksum, not a secret.
+[[allowlists]]
+description = "script checksums in the measurement evidence of env-app-revit"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''^parity/evidence/''']
+regexTarget = "line"
+regexes = ['''^\s*"scriptKey": "[0-9a-f]{64}",?\s*$''']
+
+# The same repository: measurement READMEs name an evidence folder after the words "API side:", and the rule
+# generic-api-key reads the folder name as a key. Only such folder names pass.
+[[allowlists]]
+description = "evidence folder names in the measurement READMEs of env-app-revit"
+targetRules = ["generic-api-key"]
+regexTarget = "secret"
+regexes = ['''^measure-p2assume4-[A-Za-z0-9-]+-20[0-9]{2}-[0-9]{2}-[0-9]{2}$''']
