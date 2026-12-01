@@ -30,3 +30,22 @@ description = "evidence folder names in the measurement READMEs of env-app-revit
 targetRules = ["generic-api-key"]
 regexTarget = "secret"
 regexes = ['''^measure-p2assume4-[A-Za-z0-9-]+-20[0-9]{2}-[0-9]{2}-[0-9]{2}$''']
+
+# The same repository: the scenario tables of the command groups are named p01-... to p13-... in lowercase words
+# (p09-solar-key-next). After a word like "key" (key frames, shortcut keys) the rule generic-api-key reads the next
+# table name as a key. Only such table names pass.
+[[allowlists]]
+description = "scenario table names of the command groups of env-app-revit"
+targetRules = ["generic-api-key"]
+regexTarget = "secret"
+regexes = ['''^p[0-9]{2}-[a-z][a-z0-9]*(-[a-z0-9]+){1,7}$''']
+
+# The same repository: the script checksum of the entry above also stands inside one-line JSON files of the
+# measurement evidence, where the anchored line pattern does not match. It is a checksum, not a secret.
+[[allowlists]]
+description = "script checksums inside one-line measurement evidence of env-app-revit"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''^parity/evidence/''']
+regexTarget = "line"
+regexes = ['''"scriptKey": "[0-9a-f]{64}"''']
