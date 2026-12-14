@@ -49,3 +49,24 @@ condition = "AND"
 paths = ['''^parity/evidence/''']
 regexTarget = "line"
 regexes = ['''"scriptKey": "[0-9a-f]{64}"''']
+
+# The tests of the business document engine (business-docs-anonymization-engine) set the variable that holds the
+# pseudonym secret to a placeholder such as "phase3-gate-secret-0123456789". The placeholders end in the digits 0 to 9
+# in order and protect nothing. Only a test file line that holds this one call and nothing else passes.
+[[allowlists]]
+description = "placeholder pseudonym secrets in the tests of the business document engine"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''^engine/tests/[A-Za-z0-9_]+\.py$''']
+regexTarget = "line"
+regexes = ['''^\s*(os\.environ\.setdefault|monkeypatch\.setenv)\("TGDC_REDACT_SECRET", "[a-z0-9]+(-[a-z0-9]+)*-secret-0123456789"\)\s*$''']
+
+# The same repository: one measurement script passes the name of an entry in the secret store on the command line
+# ("--secret-id"). The name is a label made of a prefix, a word and a date; the value it points to is not in the file.
+[[allowlists]]
+description = "name of a secret store entry in a measurement script of the business document engine"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''^e2e/measure_step\.py$''']
+regexTarget = "line"
+regexes = ['''^\s*"--secret-id", "tgdc-[a-z]+-20[0-9]{2}-[0-9]{2}-[0-9]{2}"\],?\s*$''']
