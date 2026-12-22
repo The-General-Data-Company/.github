@@ -73,12 +73,12 @@ regexes = ['''^\s*"--secret-id", "tgdc-[a-z]+-20[0-9]{2}-[0-9]{2}-[0-9]{2}"\],?\
 
 # The quant trading environment (env-etf-options-mm): the simulated markets of three partial credit tasks draw their
 # random numbers from a label in world.json, for example "key": "p4d-norwick-key-3c92b5e1". The label is the seed of
-# the simulator and ships to the buyer inside the task. It protects nothing. Only these three labels pass, and only in
-# the two world files of a task folder under harbor/ whose name ends in -pc.
+# the simulator and ships to the buyer inside the task. It protects nothing. Only these three exact labels pass, and
+# only in the two world files of the three task folders.
 [[allowlists]]
 description = "random seed labels in the world files of the quant partial credit tasks"
 targetRules = ["generic-api-key"]
 condition = "AND"
-paths = ['''^harbor/[a-z0-9]+(-[a-z0-9]+)*-pc/(environment/venue|tests)/world\.json$''']
+paths = ['''^harbor/(dividend-desk-risk|etf-mm-expiry-day-hedge|etf-rfq-switch-day)-pc/(environment/venue|tests)/world\.json$''']
 regexTarget = "secret"
-regexes = ['''^(p4d-norwick|m3-venue|p1-bank)-key-[0-9a-f]{8}$''']
+regexes = ['''^(p4d-norwick-key-3c92b5e1|m3-venue-key-5c19e7b2|p1-bank-key-c7d205e3)$''']
